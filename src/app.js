@@ -1,0 +1,13 @@
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.send({
+        message: "Event Registration system API is Ready"
+    })
+})
+
+
+module.exports = app;
