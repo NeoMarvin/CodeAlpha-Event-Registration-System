@@ -1,6 +1,7 @@
 const authRepo = require("../repositories/authRepo");
 const AppError = require("../utils/AppError");
-const bcrypt = require("bcrypt")
+const bcrypt = require("bcrypt");
+const generateToken = require("../utils/generateToken");
 
 async function register(data) {
     const { name, email, password } = data;
@@ -25,6 +26,36 @@ return {
 };
 }
 
+
+async function logIn(data) {
+    const { email, password } = data;
+
+    const verifiedUser = await authRepo.findUserByEmail(email);
+
+    if (!verifiedUser) {
+        throw new AppError("Invalid Credentials", 401);
+    }
+
+    const checked = await bcrypt.compare(password, verifiedUser.password);
+
+    if (!checked) {
+        throw new AppError("Invalid Credentials", 401);
+    }
+
+    const token = generateToken(verifiedUser._id);
+
+    return {
+        verifiedUser: {
+            id: verifiedUser._id,
+            name: verifiedUser.name,
+            email: verifiedUser.email
+        },
+        token
+    };
+
+}
+
 module.exports = {
-    register
+    register,
+    logIn
 };

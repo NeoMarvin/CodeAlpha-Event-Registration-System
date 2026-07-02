@@ -11,6 +11,17 @@ const register = asyncWrapper(async (req, res) => {
     });
 })
 
+const login = asyncWrapper(async (req, res) => {
+    const result = await authService.login(req.body);
+
+    res.status(200).json({
+        success: true,
+        message: "Login successful",
+        data: result
+    });
+});
+
 module.exports = { 
-    register
+    register,
+    login
 };
