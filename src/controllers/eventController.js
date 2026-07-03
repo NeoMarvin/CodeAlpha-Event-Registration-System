@@ -15,6 +15,27 @@ const createEvent = asyncWrapper(async (req, res) => {
     });
 })
 
+const getAllEvents = asyncWrapper(async (req, res) => {
+    const events = await eventService.getAllEvents();
+
+    res.status(200).json({
+        success: true,
+        count: events.length,
+        data: events
+    });
+});
+
+const getEventById = asyncWrapper(async (req, res) => {
+    const event = await eventService.getEventById(req.params.id);
+
+    res.status(200).json({
+        success: true,
+        data: event
+    });
+});
+
 module.exports = {
-    createEvent
+    createEvent,
+    getAllEvents,
+    getEventById
 };

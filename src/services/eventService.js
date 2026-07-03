@@ -9,7 +9,22 @@ async function createEvent(data, organizerId) {
     });
 }
 
+async function getAllEvents() {
+    return await eventRepo.findAllEvents();
+}
+
+async function getEventById(id) {
+    const event = await eventRepo.findEventById(id);
+
+    if (!event) {
+        throw new AppError("Event not found", 404);
+    }
+
+    return event;
+}
 
 module.exports = {
-    createEvent
+    createEvent,
+    getAllEvents,
+    getEventById
 };

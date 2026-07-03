@@ -5,13 +5,16 @@ async function createEvent(data) {
 }
 
 async function findAllEvents() {
-    return await eventModel.find()
-    .populate("organizer", "name email");
+    return await eventModel
+    .find()
+    .populate("organizer", "name email")
+    .sort({ date: 1})
 }
 
 async function findEventById(id) {
-    return await eventModel.findById(id)
-    .populate("organizer", "name, email");
+    return await eventModel
+    .findById(id)
+    .populate("organizer", "name email");
 }
 
 async function updateEvent(id, data) {
