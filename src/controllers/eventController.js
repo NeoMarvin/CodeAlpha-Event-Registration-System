@@ -34,8 +34,24 @@ const getEventById = asyncWrapper(async (req, res) => {
     });
 });
 
+const updateEvent = asyncWrapper(async (req, res) => {
+    
+    const result = await eventService.updateEvent(
+        req.params.id,
+        req.body,
+        req.user._id
+    );
+
+    res.status(200).json({
+        success: true,
+        message: "Event Updated successfully",
+        data: result
+    });
+})
+
 module.exports = {
     createEvent,
     getAllEvents,
-    getEventById
+    getEventById,
+    updateEvent
 };

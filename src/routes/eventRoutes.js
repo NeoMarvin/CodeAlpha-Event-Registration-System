@@ -9,5 +9,7 @@ router.get("/", eventController.getAllEvents);
 
 router.get("/:id", eventController.getEventById);
 
+router.patch("/:id", protect, eventController.updateEvent);
+
 
 module.exports = router;

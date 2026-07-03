@@ -23,8 +23,25 @@ async function getEventById(id) {
     return event;
 }
 
+async function updateEvent(id, data, organizerId) {
+    const event = await eventRepo.findEventById(id);
+
+    if (!event) {
+        throw new AppError("Event not found", 404);
+    }
+
+    if (event.organizer._id.toString() !== organizerId.toString()) {
+        throw new AppError("You are not authorized to update this event",
+            403
+        );
+    }
+
+    return await eventRepo.updateEvent(id, data)
+}
+
 module.exports = {
     createEvent,
     getAllEvents,
-    getEventById
+    getEventById,
+    updateEvent
 };
