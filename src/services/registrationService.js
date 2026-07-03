@@ -30,6 +30,22 @@ async function createRegistration(data) {
     return await registrationRepo.createRegistration(data)
 }
 
+async function getAllRegistrations() {
+    return registrationRepo.findAllRegistrations();
+}
+
+async function getRegistrationById(id) {
+    const registration = await registrationRepo.findRegistrationById(id);
+
+    if (!registration) {
+        throw new AppError("Registration not found", 404);
+    }
+
+    return registration;
+}
+
 module.exports = {
-    createRegistration
+    createRegistration,
+    getAllRegistrations,
+    getRegistrationById
 }

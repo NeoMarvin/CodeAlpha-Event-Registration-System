@@ -13,7 +13,29 @@ const createRegistration = asyncWrapper(async (req, res) => {
     });
 })
 
+const getAllRegistrations = asyncWrapper(async (req, res) => {
+    const registrations = await registrationService.getAllRegistrations();
+
+    res.status(200).json({
+        success: true,
+        count: registrations.length,
+        data: registrations
+    });
+});
+
+const getRegistrationById = asyncWrapper(async (req, res) => {
+    const registration = await registrationService.getRegistrationById(
+        req.params.id
+    );
+
+    res.status(200).json({
+        success: true,
+        data: registration
+    });
+});
 
 module.exports = {
-    createRegistration
+    createRegistration,
+    getAllRegistrations,
+    getRegistrationById
 };
