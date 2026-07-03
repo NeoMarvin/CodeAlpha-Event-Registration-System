@@ -44,8 +44,21 @@ async function getRegistrationById(id) {
     return registration;
 }
 
+async function cancelRegistration(id) {
+    const registration = await registrationRepo.findRegistrationById(id);
+
+    if (!registration) {
+        throw new AppError("Registration not found", 404);
+    }
+
+    await registrationRepo.deleteRegistration(id);
+
+    return;
+}
+
 module.exports = {
     createRegistration,
     getAllRegistrations,
-    getRegistrationById
+    getRegistrationById,
+    cancelRegistration
 }

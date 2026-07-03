@@ -9,4 +9,7 @@ router.get("/", protect, registrationController.getAllRegistrations);
 
 router.get("/:id", protect, registrationController.getRegistrationById);
 
+router.delete("/:id", registrationController.cancelRegistration);
+
+
 module.exports = router

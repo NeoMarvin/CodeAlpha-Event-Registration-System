@@ -34,8 +34,18 @@ const getRegistrationById = asyncWrapper(async (req, res) => {
     });
 });
 
+const cancelRegistration = asyncWrapper(async (req, res) => {
+    await registrationService.cancelRegistration(req.params.id);
+
+    res.status(200).json({
+        success: true,
+        message: "Registration cancelled successfully"
+    });
+});
+
 module.exports = {
     createRegistration,
     getAllRegistrations,
-    getRegistrationById
+    getRegistrationById,
+    cancelRegistration
 };
