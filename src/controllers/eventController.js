@@ -49,9 +49,24 @@ const updateEvent = asyncWrapper(async (req, res) => {
     });
 })
 
+const deleteEvent = asyncWrapper(async (req, res) => {
+
+    await eventService.deleteEvent(
+        req.params.id,
+        req.user._id
+    );
+
+    res.status(200).json({
+        success: true,
+        message: "Event deleted successfully"
+    });
+
+});
+
 module.exports = {
     createEvent,
     getAllEvents,
     getEventById,
-    updateEvent
+    updateEvent,
+    deleteEvent
 };

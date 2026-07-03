@@ -39,9 +39,28 @@ async function updateEvent(id, data, organizerId) {
     return await eventRepo.updateEvent(id, data)
 }
 
+async function deleteEvent(id, organizerId) {
+    const event = await eventRepo.findEventById(id);
+
+    if (!event) {
+        throw new AppError("Event not found", 404);
+    }
+
+    if (event.organizer._id.toString() !== organizerId.toString()) {
+        throw new AppError("You are not authorized to delete this event",
+            403
+        );
+    }
+
+    await eventRepo.deleteEvent(id);
+
+    return;
+}
+
 module.exports = {
     createEvent,
     getAllEvents,
     getEventById,
-    updateEvent
+    updateEvent,
+    deleteEvent
 };

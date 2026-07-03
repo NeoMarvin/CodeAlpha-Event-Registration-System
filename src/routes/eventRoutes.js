@@ -11,5 +11,6 @@ router.get("/:id", eventController.getEventById);
 
 router.patch("/:id", protect, eventController.updateEvent);
 
+router.delete("/:id", protect, eventController.deleteEvent);
 
 module.exports = router;
