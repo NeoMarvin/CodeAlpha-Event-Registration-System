@@ -198,13 +198,7 @@ Postman/CodeAlpha Event Registration API.postman_collection.json
 **Live API**
 
 ```
-
-```
-
-Example
-
-```
-https://event-registration-system.onrender.com
+ https://codealpha-event-registration-system-skq7.onrender.com
 ```
 
 ---
